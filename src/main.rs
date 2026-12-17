@@ -135,22 +135,21 @@ fn main() -> Result<(), Box<dyn Error>> {
     let page_proxy = proxy.clone();
     let title_proxy = proxy.clone();
     let new_window_proxy = proxy.clone();
-    let page_builder = WebViewBuilder::new()
-        .with_web_context(&mut web_context)
+    let page_builder = WebViewBuilder::with_web_context(&mut web_context)
         .with_bounds(initial_bounds.1)
         .with_url(initial_url)
         .with_autoplay(false)
-        .with_navigation_handler(move |url| {
+        .with_navigation_handler(move |url: String| {
             if is_allowed_navigation(&url) {
-                let _ = page_proxy.send_event(BrowserEvent::AddressChanged(url.to_owned()));
+                let _ = page_proxy.send_event(BrowserEvent::AddressChanged(url));
                 true
             } else {
                 false
             }
         })
-        .with_new_window_req_handler(move |url| {
+        .with_new_window_req_handler(move |url: String| {
             if is_allowed_navigation(&url) {
-                let _ = new_window_proxy.send_event(BrowserEvent::Navigate(url.to_owned()));
+                let _ = new_window_proxy.send_event(BrowserEvent::Navigate(url));
             }
             false
         })
