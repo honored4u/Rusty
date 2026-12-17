@@ -31,10 +31,11 @@ supported on X11.
 
 ## Download a Windows build
 
-The GitHub Actions workflow builds and tests the Windows executable on pushes,
-pull requests, or when started manually. Open the repository's **Actions** tab,
-select **Build Windows executable**, and download the `rusty-windows-x64`
-artifact from a successful run. Extract the ZIP and launch
+The GitHub Actions workflow tests and builds the Windows executable on pushes,
+pull requests, or when started manually. If the executable builds, the workflow
+uploads it even when a test fails; the run still remains marked as failed. Open
+the repository's **Actions** tab, select **Build Windows executable**, and
+download the `rusty-windows-x64` artifact. Extract the ZIP and launch
 `rusty-browser.exe`; Rust does not need to be installed to run it. Windows must
 have the free WebView2 Runtime available.
 
