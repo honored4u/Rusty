@@ -31,13 +31,13 @@ supported on X11.
 
 ## Download a Windows build
 
-The GitHub Actions workflow tests and builds the Windows executable on pushes,
-pull requests, or when started manually. If the executable builds, the workflow
-uploads it even when a test fails; the run still remains marked as failed. Open
-the repository's **Actions** tab, select **Build Windows executable**, and
-download the `rusty-windows-x64` artifact. Extract the ZIP and launch
-`rusty-browser.exe`; Rust does not need to be installed to run it. Windows must
-have the free WebView2 Runtime available.
+The GitHub Actions workflow builds and uploads the Windows executable before
+running tests, on pushes, pull requests, or when started manually. A test failure
+does not remove the uploaded artifact. Open the repository's **Actions** tab,
+select the latest **Build Windows executable** run, and download the
+`rusty-windows-x64` artifact. Extract the ZIP and launch `rusty-browser.exe`;
+Rust does not need to be installed to run it. Windows must have the free WebView2
+Runtime available.
 
 Cookies and other WebView data are stored in the user's application-data
 directory. The app itself sends no telemetry; normal network requests are made
