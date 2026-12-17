@@ -142,7 +142,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         .with_autoplay(false)
         .with_navigation_handler(move |url| {
             if is_allowed_navigation(&url) {
-                let _ = page_proxy.send_event(BrowserEvent::AddressChanged(url));
+                let _ = page_proxy.send_event(BrowserEvent::AddressChanged(url.to_owned()));
                 true
             } else {
                 false
@@ -150,7 +150,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         })
         .with_new_window_req_handler(move |url| {
             if is_allowed_navigation(&url) {
-                let _ = new_window_proxy.send_event(BrowserEvent::Navigate(url));
+                let _ = new_window_proxy.send_event(BrowserEvent::Navigate(url.to_owned()));
             }
             false
         })
