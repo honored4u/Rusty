@@ -1,0 +1,19 @@
+[package]
+name = "rusty-browser"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77"
+description = "A small, free Rust desktop browser"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tao = "0.33"
+wry = { version = "=0.51.2", default-features = false, features = ["os-webview"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
